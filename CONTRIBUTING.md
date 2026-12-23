@@ -39,25 +39,11 @@ Commits on the default branch must be signed.
 
 READMEs follow [Make a README](https://www.makeareadme.com/). The name, badges and a one-line description open the file, followed by its sections in this order: Description, Installation, Usage, Support, Roadmap, Contributing, Authors and acknowledgment, License, Project status. Sections that do not apply are left out, and repository-specific sections such as Architecture or Repository layout go after Usage.
 
-Architecture decisions are recorded in `docs/adr/` in [Michael Nygard's format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), one file per decision, named `NNNN-imperative-title.md`:
+Architecture decisions are recorded in `docs/adr/`, one file per decision, named `NNNN-imperative-title.md`. A decision gets a record only when it is hard to reverse, surprising without context and chosen over a real alternative.
 
-```
-# 7. Use one signing key
+A record has a title, a date, a paragraph on what was decided and why, and a `Rejected` list with the reason for each option. It stays around 200 words and holds no versions, settings or procedures.
 
-Date: 2026-11-20
-
-## Status
-
-Accepted
-
-## Context
-
-## Decision
-
-## Consequences
-```
-
-Status is Proposed, Accepted, Deprecated or Superseded by a later record, which is linked. A record is short: the forces at play and the rejected alternatives in Context, the decision in a few sentences, and what follows from it in Consequences. Accepted records are not rewritten; a changed decision gets a new record that supersedes the old one. `docs/adr/README.md` lists every record with its status.
+Records are not updated. A changed decision gets a new record that lists the old approach under `Rejected`, and the old file is deleted; git keeps it. Numbers are not reused.
 
 ## AI-assisted contributions
 
