@@ -75,6 +75,20 @@ import {
   id = "blog:dependencies"
 }
 
+module "crinkle" {
+  source         = "./modules/standard"
+  name           = "crinkle"
+  tier           = "deployed"
+  required_check = "ci-gate"
+
+  dependabot_security_updates = false
+}
+
+import {
+  to = module.crinkle.github_repository.this
+  id = "crinkle"
+}
+
 module "horizon" {
   source             = "./modules/standard"
   name               = "horizon"
