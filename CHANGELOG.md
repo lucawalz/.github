@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/lucawalz/.github/compare/v0.4.0...v0.4.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **tofu:** bind required checks to github actions and keep bedrock exception ([30ac203](https://github.com/lucawalz/.github/commit/30ac203661e7020ff6b667619afa0688ed82cfbf))
+* **tofu:** warn instead of stopping when the account lacks pro ([ad3488b](https://github.com/lucawalz/.github/commit/ad3488b027b2a5468da62f7d580964a3d05a05e5))
+
 ## [0.4.0](https://github.com/lucawalz/.github/compare/v0.3.0...v0.4.0) (2026-11-23)
 
 
