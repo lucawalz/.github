@@ -173,7 +173,7 @@ Load the R2 credentials into the current shell once per terminal session with `e
 | `TF_VAR_state_passphrase` | set by the recipes from the Keychain; state and plan encryption passphrase, at least 16 characters |
 | `TF_VAR_release_app_id`, `TF_VAR_release_app_private_key` | set by the recipes from the release App and its key file |
 
-Both recipes refuse to run unless `gh api user -q .plan.name` prints `pro`.
+Both recipes warn when `gh api user -q .plan.name` does not print `pro`, because rulesets on private repositories need it.
 
 #### Temporary release App key
 

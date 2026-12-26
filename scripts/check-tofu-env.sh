@@ -88,7 +88,6 @@ for action in plan apply; do
     refuses "$HINT" env -u "$var" just --set app_key_path "$work/key.pem" "$action"
     refuses "$HINT" env "$var=" just --set app_key_path "$work/key.pem" "$action"
   done
-  refuses "account plan is 'free', not pro" env FAKE_PLAN=free just --set app_key_path "$work/key.pem" "$action"
   refuses "cannot read $work/missing.pem" just --set app_key_path "$work/missing.pem" "$action"
   refuses "no numeric App ID" env FAKE_APP_ID= just --set app_key_path "$work/key.pem" "$action"
   refuses "no numeric App ID" env FAKE_APP_ID=abc just --set app_key_path "$work/key.pem" "$action"
@@ -97,6 +96,12 @@ for action in plan apply; do
   refuses "Is a directory" just --set app_key_path "$work" "$action"
 done
 [[ ! -s "$FAKE_TOFU_LOG" ]] || fail "tofu ran despite a failed check"
+
+for action in plan apply; do
+  FAKE_PLAN=free just --set app_key_path "$work/key.pem" "$action" >/dev/null 2>"$work/free.err" || fail "$action failed on the free plan"
+  grep -qF "warning: account plan is 'free', not pro" "$work/free.err" || fail "$action does not warn about the free plan"
+done
+: > "$FAKE_TOFU_LOG"
 
 just --set app_key_path "$work/key.pem" plan >/dev/null 2>"$work/plan.err" || fail "plan failed on the success path"
 for expected in \

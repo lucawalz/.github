@@ -57,7 +57,7 @@ _tofu action $target:
     app_id="$(gh api apps/{{app_slug}} -q .id)"
     [[ "$app_id" =~ ^[0-9]+$ ]] || die "gh returned no numeric App ID for {{app_slug}}"
     plan_name="$(gh api user -q .plan.name)"
-    [[ "$plan_name" == pro ]] || die "account plan is '$plan_name', not pro"
+    [[ "$plan_name" == pro ]] || echo "warning: account plan is '$plan_name', not pro; rulesets on private repositories need pro" >&2
     [[ -r "$key_path" ]] || die "cannot read $key_path"
     TF_VAR_state_passphrase="$(security find-generic-password -a "$USER" -s {{keychain_item}} -w)"
     export TF_VAR_state_passphrase
