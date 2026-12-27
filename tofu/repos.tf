@@ -78,10 +78,9 @@ import {
 module "crinkle" {
   source         = "./modules/standard"
   name           = "crinkle"
-  tier           = "deployed"
+  tier           = "released"
   required_check = "ci-gate"
-
-  dependabot_security_updates = false
+  release_app    = local.release_app
 }
 
 import {
